@@ -74,9 +74,9 @@
     <v-row>
       <v-col cols="12" md="6" lg="3">
         <v-card rounded="xl" elevation="10" class="h-100 d-flex flex-column overflow-hidden category-card">
-          <v-img src="/carousell1.png.png" height="240" cover />
-          <v-card-title>Electronics</v-card-title>
-          <v-card-subtitle>Latest gadgets & devices</v-card-subtitle>
+          <v-img src="/avocado.jpg" height="240" cover />
+          <v-card-title>Fresh Fruits</v-card-title>
+          <v-card-subtitle>Farm-picked fruits every day</v-card-subtitle>
           <v-card-actions class="pa-4 pt-0 mt-auto">
             <v-btn color="primary" variant="elevated" to="/product">Explore</v-btn>
           </v-card-actions>
@@ -84,9 +84,9 @@
       </v-col>
       <v-col cols="12" md="6" lg="3">
         <v-card rounded="xl" elevation="10" class="h-100 d-flex flex-column overflow-hidden category-card">
-          <v-img src="/carousell2.png.png" height="240" cover />
-          <v-card-title>Fashion</v-card-title>
-          <v-card-subtitle>Trending styles & outfits</v-card-subtitle>
+          <v-img src="/coriander.jpg" height="240" cover />
+          <v-card-title>Leafy Greens</v-card-title>
+          <v-card-subtitle>Nutritious greens for every meal</v-card-subtitle>
           <v-card-actions class="pa-4 pt-0 mt-auto">
             <v-btn color="primary" variant="elevated" to="/product">Explore</v-btn>
           </v-card-actions>
@@ -94,9 +94,9 @@
       </v-col>
       <v-col cols="12" md="6" lg="3">
         <v-card rounded="xl" elevation="10" class="h-100 d-flex flex-column overflow-hidden category-card">
-          <v-img src="/carousell3,png.png" height="240" cover />
-          <v-card-title>Home & Garden</v-card-title>
-          <v-card-subtitle>Everything for your home</v-card-subtitle>
+          <v-img src="/carrot.jpg" height="240" cover />
+          <v-card-title>Root Vegetables</v-card-title>
+          <v-card-subtitle>Healthy roots for soups and stews</v-card-subtitle>
           <v-card-actions class="pa-4 pt-0 mt-auto">
             <v-btn color="primary" variant="elevated" to="/product">Explore</v-btn>
           </v-card-actions>
@@ -104,9 +104,9 @@
       </v-col>
       <v-col cols="12" md="6" lg="3">
         <v-card rounded="xl" elevation="10" class="h-100 d-flex flex-column overflow-hidden category-card">
-          <v-img src="/carousell4.png.png" height="240" cover />
-          <v-card-title>Sports & Outdoors</v-card-title>
-          <v-card-subtitle>Gear for every adventure</v-card-subtitle>
+          <v-img src="/tomato.jpg" height="240" cover />
+          <v-card-title>Kitchen Essentials</v-card-title>
+          <v-card-subtitle>Daily staples for home cooking</v-card-subtitle>
           <v-card-actions class="pa-4 pt-0 mt-auto">
             <v-btn color="primary" variant="elevated" to="/product">Explore</v-btn>
           </v-card-actions>

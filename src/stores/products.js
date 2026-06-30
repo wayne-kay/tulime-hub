@@ -1,8 +1,9 @@
-import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useProductsStore = defineStore('products',  {
    state: () => {
+        const selectedProduct = null
+        const cartItems = []
         const products= {
             0:{
                 id: 1,
@@ -26,7 +27,7 @@ export const useProductsStore = defineStore('products',  {
                 category: "Vegetable",
                 price: 120,
                 availability: true,
-                image: 'onion.jpg'
+                image: 'onions.jpg'
             },
             3:{
                 id: 4,
@@ -123,15 +124,54 @@ export const useProductsStore = defineStore('products',  {
                 price: 210,
                 availability: true,
                 image: 'green-pepper.jpg'
+            },
+            15:{
+                id: 16,
+                name: "Avocado",
+                category: "Fruit",
+                price: 190,
+                availability: true,
+                image: 'avocado.jpg'
+            },
+            16:{
+                id: 17,
+                name: "Coriander",
+                category: "Vegetable",
+                price: 90,
+                availability: true,
+                image: 'coriander.jpg'
             }
         }
-       
+        
         return{
-            products
+            products, selectedProduct, cartItems
         }
    },
    actions:{
-       
+        updateSelectedProduct(productId){
+            this.selectedProduct = Object.values(this.products).find(
+                (product) => product.id === productId
+            ) || null
+        },
+        addToCart(product){
+            if (!product || !product.id) {
+                return
+            }
+
+            const existingItem = this.cartItems.find((item) => item.id === product.id)
+            if (existingItem) {
+                existingItem.quantity += 1
+                return
+            }
+
+            this.cartItems.push({
+                ...product,
+                quantity: 1
+            })
+        },
+        clearCart(){
+            this.cartItems = []
+        }
    },
    persist: true,
 })

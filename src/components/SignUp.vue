@@ -13,7 +13,7 @@ const confirmPassword = ref(null)
 const showConfirm = ref(false)
 const rules = {
     required: value => !!value || 'Required.',
-    min: v => v.length >= 8 || 'Min 8 characters',
+    min: v => String(v || '').length >= 8 || 'Min 8 characters',
     passwordMatch: () => password.value === confirmPassword.value || 'Passwords must match'
 }
 
@@ -55,7 +55,7 @@ function registerUser() {
       <v-col cols="12" sm="10" md="6" lg="5">
         <div class="mb-8 text-center">
           <h1 class="text-h4 font-weight-bold mb-2 text">Create Your Account</h1>
-          <p class="text-subtitle-1 text-grey-darken-1">Join Jifunze Hub and start exploring today</p>
+          <p class="text-subtitle-1 text-grey-darken-1">Join Tulime Hub and start exploring today</p>
         </div>
 
         <v-card rounded="lg" elevation="6" style="border-top: 4px solid #2f6ad0;">

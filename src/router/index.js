@@ -46,6 +46,7 @@ const router = createRouter({
     },
     {
       path: '/seller',
+      alias: '/sellerView',
       name: 'sellerView',
       component: sellerView
     },

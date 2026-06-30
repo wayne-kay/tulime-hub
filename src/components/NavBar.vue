@@ -1,29 +1,105 @@
 ﻿<script setup>
-import { useRouter } from 'vue-router'
-const router = useRouter()
+import { useAuth }  from '../services/auth.js'
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+const { logout } = useAuth()
+const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true'
+const isAdmin = localStorage.getItem('isAdmin') === 'true'
+
+let user = null
+try {
+    user = JSON.parse(localStorage.getItem('user') || 'null')
+} catch {
+    user = null
+}
+let role = 0
+let letter = ''
+if(user){
+    const firstName = user.firstName || user.firstname || ''
+    letter = firstName ? firstName[0] : ''
+    role = user.role
+}
+
+function logOut(){
+    logout()
+    router.push('/').then(() => {
+        router.go(0)
+    });
+}
+
+
 </script>
 
 <template>
-  <nav class="navbar">
-    <div class="navbar-container">
-      <div class="navbar-brand">
-        <img src="/tulimeLogo.png.png" alt="Tulime Logo" class="navbar-logo" />
-        <h1>Tulime</h1>
-      </div>
-      <div class="nav-buttons">
-        <button class="nav-btn" @click="router.push('/')">Home</button>
-        <button class="nav-btn" @click="router.push('/product')">Products</button>
-        <button class="nav-btn" @click="router.push('/seller')">Sell</button>
-        <button class="nav-btn" @click="router.push('/profile')">Profile</button>
-        <button class="nav-btn" @click="router.push('/admin')">Admin</button>
-        <button class="nav-btn nav-btn-outline" @click="router.push('/login')">Login</button>
-        <button class="nav-btn nav-btn-solid" @click="router.push('/signup')">Sign Up</button>
-      </div>
-    </div>
-  </nav>
+    <v-app-bar color = "primary">
+        <v-app-bar-title>
+            <router-link to="/" class="brand-link">
+                <div class="brand-logo-wrap">
+                    <v-img src="/tulimeLogo.png.png" class="brand-logo" cover></v-img>
+                </div>
+                <span class="brand-title">Tulime</span>
+            </router-link>
+        </v-app-bar-title>
+
+        <v-btn to="/"> Home </v-btn>
+        <v-btn to="/productDetail"> Product Detail </v-btn>
+        <v-btn to="/product"> Product </v-btn>
+        <v-btn to="/seller" v-if = "role == 3"> Seller View </v-btn>
+        <v-btn to="/admin" v-if = "role == 1"> Admin </v-btn>
+        <v-btn icon="mdi-account" v-if="isAuthenticated" variant="tonal">{{letter}}
+            
+            <v-menu activator="parent">
+                <v-list>
+                    <v-list-item>
+                        <v-btn color="primary" to="/profile">Profile</v-btn>                        
+                    </v-list-item>
+                    <v-list-item>
+                        <v-btn color="primary" @click="()=> { logOut(); }">Logout</v-btn>
+                    </v-list-item>
+                </v-list>
+            </v-menu>
+            
+        </v-btn>
+        <v-btn to ="/login" v-else>Login</v-btn>
+    </v-app-bar>
 </template>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap');
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-logo-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  line-height: 1;
+}
+
 .navbar {
   background-color: #3a7d44;
   padding: 0.75rem 2rem;
