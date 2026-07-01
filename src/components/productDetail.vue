@@ -1,16 +1,17 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useProductsStore } from '../stores/products'
+import { useCartStore } from '../stores/cart'
 
 const route = useRoute()
 const router = useRouter()
 const productsStore = useProductsStore()
+const cartStore = useCartStore()
+const quantity = ref(1)
 
 const fallbackImage = '/book1.png.png'
-
 const productId = computed(() => Number(route.params.id))
-
 const product = computed(() =>
   Object.values(productsStore.products).find((item) => item.id === productId.value) || null
 )
@@ -22,62 +23,85 @@ const productImage = computed(() => {
   return `/${product.value.image}`
 })
 
-const goBackToProducts = () => {
+function addToCart(item) {
+  if (!item) {
+    return
+  }
+  cartStore.updateCart({ ...item, quantity: quantity.value })
+}
+
+function goBack() {
   router.push('/product')
 }
-
-function viewProduct(productId) {
-  router.push(`/product/${productId}`)
-}
-
-//cart
-
-const cartStore = useProductsStore()
-const cartItems = computed(() => Object.values(cartStore.cartItems))
-
 </script>
 
 <template>
-  <v-container class="page-section py-8">
-    <v-row class="mb-4">
-      <v-col cols="12">
-        <v-btn variant="text" prepend-icon="mdi-arrow-left" @click="goBackToProducts">
-          Back to products
-        </v-btn>
+  <v-container class="page-section" max-width="1200">
+    <v-row class="mb-6" align="center">
+      <v-col cols="12" md="2">
+        <v-btn icon="mdi-arrow-left" color="primary" variant="tonal" @click="goBack" />
+      </v-col>
+      <v-col cols="12" md="8" class="text-center">
+        <div class="section-title">Product details</div>
       </v-col>
     </v-row>
 
-    <v-row v-if="product">
-      <v-col cols="12" md="6">
-        <v-card rounded="xl" elevation="8" class="overflow-hidden">
-          <v-img :src="productImage" height="420" cover />
-        </v-card>
-      </v-col>
+    <v-card v-if="product" rounded="xl" elevation="12" class="overflow-hidden">
+      <v-row no-gutters>
+        <v-col cols="12" md="5">
+          <v-img class="h-100" :src="productImage" min-height="520" cover />
+        </v-col>
+        <v-col cols="12" md="7">
+          <v-card class="pa-4 pa-md-8 h-100" color="white" flat>
+            <v-chip class="mb-4" color="primary" variant="tonal">{{ product.category }}</v-chip>
+            <v-card-title class="text-h4 px-0">{{ product.name }}</v-card-title>
+            <v-card-subtitle class="px-0 mb-3">Fresh from the farm</v-card-subtitle>
 
-      <v-col cols="12" md="6">
-        <v-card rounded="xl" elevation="8" class="pa-6 h-100">
-          <v-chip color="primary" variant="tonal" class="mb-4">
-            {{ product.category }}
-          </v-chip>
+            <div class="d-flex align-center ga-3 mb-4">
+              <v-rating model-value="5" :size="22" readonly />
+              <v-chip :color="product.availability ? 'green' : 'red'" variant="tonal">
+                {{ product.availability ? 'In stock' : 'Out of stock' }}
+              </v-chip>
+            </div>
 
-          <h1 class="text-h4 font-weight-bold mb-2">{{ product.name }}</h1>
-          <p class="text-h5 font-weight-bold text-green-darken-2 mb-4">Ksh {{ product.price }}</p>
+            <v-card-text class="px-0 text-body-1">
+              {{ product.long_description }}
+            </v-card-text>
 
-          <v-alert
-            :type="product.availability ? 'success' : 'warning'"
-            variant="tonal"
-            class="mb-6"
-          >
-            {{ product.availability ? 'Available in stock' : 'Currently out of stock' }}
-          </v-alert>
+            <v-divider class="my-6" />
 
-          <p class="text-body-1 text-medium-emphasis">
-            This is a detailed view for {{ product.name }}. You can use this page to show richer
-            product information such as descriptions, ratings, and delivery options.
-          </p>
-        </v-card>
-      </v-col>
-    </v-row>
+            <v-row align="center">
+              <v-col cols="12" sm="6">
+                <div class="text-subtitle-2 mb-2">Quantity</div>
+                <v-number-input
+                  v-model="quantity"
+                  control-variant="split"
+                  density="comfortable"
+                  :min="1"
+                  :max="10"
+                />
+              </v-col>
+              <v-col cols="12" sm="6" class="text-sm-end">
+                <div class="text-overline">Price</div>
+                <div class="text-h5 font-weight-bold">Ksh {{ product.price }}</div>
+              </v-col>
+            </v-row>
+
+            <v-card-actions class="px-0 pt-6 flex-wrap ga-2">
+              <v-btn
+                color="primary"
+                variant="elevated"
+                :disabled="!product.availability"
+                @click="addToCart(product)"
+              >
+                Add to Cart
+              </v-btn>
+              <v-btn variant="outlined" color="primary" @click="goBack">Back to products</v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-col>
+      </v-row>
+    </v-card>
 
     <v-row v-else>
       <v-col cols="12">

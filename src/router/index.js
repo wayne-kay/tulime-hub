@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../components/homeView.vue'
 import Product from '../components/product.vue'
 import productDetail from '../components/productDetail.vue'
+import productDetails from '../components/productDetails.vue'
 import Admin from '../components/Admin.vue'
 import login from '../components/login.vue'
 import profile from '../components/Profile.vue'
@@ -28,6 +29,11 @@ const router = createRouter({
       path: '/product/:id',
       name: 'productDetail',
       component: productDetail
+    },
+    {
+      path: '/product-details',
+      name: 'productDetails',
+      component: productDetails
     },
     {
       path: '/admin',

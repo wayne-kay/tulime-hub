@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { useAuth }  from '../services/auth.js'
 import { useRouter } from "vue-router";
 
@@ -43,7 +43,7 @@ function logOut(){
         </v-app-bar-title>
 
         <v-btn to="/"> Home </v-btn>
-        <v-btn to="/productDetail"> Product Detail </v-btn>
+        <v-btn to="/product-details"> Product Detail </v-btn>
         <v-btn to="/product"> Product </v-btn>
         <v-btn to="/seller" v-if = "role == 3"> Seller View </v-btn>
         <v-btn to="/admin" v-if = "role == 1"> Admin </v-btn>
